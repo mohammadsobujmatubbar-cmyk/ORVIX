@@ -51,7 +51,7 @@ fun VoiceSettingsCard(lang: Lang) {
             GlassChip(vs.off, !VoiceState.reply) { VoiceState.setReply(ctx, false) }
         }
         Spacer(Modifier.height(12.dp))
-        &
+        Text(vs.note, color = g.subText, fontSize = 12.sp)
         Spacer(Modifier.height(16.dp))
         SaraSettingsSection(lang)
     }
