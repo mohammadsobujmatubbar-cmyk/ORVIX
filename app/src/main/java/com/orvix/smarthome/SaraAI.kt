@@ -160,7 +160,7 @@ fun SaraSettingsSection(lang: Lang) {
         }
         val n = SaraState.samples + 1
         SaraState.recording = true
-        SaraState.msg = if (bn) "বলুন: Hello Sara ($n/6)" else "Say: Hello Sara ($n/6)"
+        SaraState.msg = if (bn) "বলুন: Ha Sara ($n/6)" else "Say: Ha Sara ($n/6)"
         SaraTrainer.record(ctx, n) { ok, err ->
             SaraState.recording = false
             if (ok) {
@@ -198,7 +198,7 @@ fun SaraSettingsSection(lang: Lang) {
 
     Spacer(Modifier.height(16.dp))
     Text(
-        if (bn) "Wake Word ট্রেনিং: \"Hello Sara\"" else "Wake word training: \"Hello Sara\"",
+        if (bn) "Wake Word ট্রেনিং: \"Ha Sara\"" else "Wake word training: \"Ha Sara\"",
         color = g.subText, fontSize = 13.sp
     )
     Spacer(Modifier.height(6.dp))
