@@ -17,7 +17,7 @@
         android:allowBackup="true"
         android:fullBackupContent="@xml/orvix_backup_rules"
         android:dataExtractionRules="@xml/orvix_data_rules"
-        android:label="ORVIX"
+        android:label="NEW_NAME"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
