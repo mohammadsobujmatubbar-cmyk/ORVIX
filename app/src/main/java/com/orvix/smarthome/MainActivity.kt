@@ -15,6 +15,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         MqttManager.init(applicationContext)
+        StatusListener.init(applicationContext)
         val prefs = getSharedPreferences("orvix_settings", MODE_PRIVATE)
         BgState.load(this)
         VoiceState.load(this)

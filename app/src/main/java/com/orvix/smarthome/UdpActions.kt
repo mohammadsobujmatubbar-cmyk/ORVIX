@@ -40,6 +40,7 @@ suspend fun runRelayCmd(
         CmdStatus.set(relay.id, "NOMSG")
         return
     }
+    StatusListener.markToggled(relay.id)
     CmdStatus.set(relay.id, "SENDING")
     when (sendRaw(device.host, device.port, msg)) {
         is RawResult.Reply -> {

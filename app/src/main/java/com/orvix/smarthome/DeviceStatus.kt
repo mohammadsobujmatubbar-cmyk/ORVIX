@@ -22,6 +22,7 @@ suspend fun checkDevice(d: DeviceEntity) {
         return
     }
     val r = sendRaw(d.host, d.port, d.checkMessage, 800)
+    if (r is RawResult.Reply) StatusListener.applyText(d, r.text)
     DeviceStatus.map.update { it + (d.id to (r is RawResult.Reply)) }
 }
 

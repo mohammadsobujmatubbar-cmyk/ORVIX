@@ -80,6 +80,7 @@ fun DeviceDialog(
     var host by remember { mutableStateOf(initial?.host ?: "") }
     var portText by remember { mutableStateOf((initial?.port ?: 4210).toString()) }
     var checkMsg by remember { mutableStateOf(initial?.checkMessage ?: "") }
+    var statusPre by remember { mutableStateOf(initial?.statusPrefix ?: "") }
     var roomId by remember { mutableStateOf(initial?.roomId ?: rooms.firstOrNull()?.id ?: -1L) }
     val port = portText.toIntOrNull()
     val portOk = port != null && port in 1..65535
@@ -127,6 +128,13 @@ fun DeviceDialog(
                     placeholder = { Text("STATUS") },
                     singleLine = true
                 )
+                OutlinedTextField(
+                    value = statusPre,
+                    onValueChange = { statusPre = it },
+                    label = { Text("Status reply prefix (optional)") },
+                    placeholder = { Text("SYNEX_STATE:") },
+                    singleLine = true
+                )
                 Text(s.roomLabel)
                 Row(
                     Modifier.horizontalScroll(rememberScrollState()),
@@ -148,6 +156,7 @@ fun DeviceDialog(
                             host = host.trim(),
                             port = port ?: 4210,
                             checkMessage = checkMsg,
+                            statusPrefix = statusPre.trim(),
                             gatewayId = initial?.gatewayId
                         )
                     )

@@ -33,7 +33,8 @@ data class DeviceEntity(
     val host: String,
     val port: Int,
     val gatewayId: Long? = null,
-    val checkMessage: String = ""
+    val checkMessage: String = "",
+    val statusPrefix: String = ""
 )
 
 @Entity(
@@ -154,7 +155,7 @@ private val MIGRATION_1_2 = object : Migration(1, 2) {
 
 @Database(
     entities = [RoomEntity::class, DeviceEntity::class, RelayEntity::class, SensorEntity::class, MqttConnEntity::class],
-    version = 8,
+    version = 9,
     exportSchema = false
 )
 abstract class OrvixDatabase : RoomDatabase() {
@@ -171,7 +172,7 @@ abstract class OrvixDatabase : RoomDatabase() {
 
         private fun build(context: Context): OrvixDatabase =
             Room.databaseBuilder(context.applicationContext, OrvixDatabase::class.java, "orvix.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
                 .addCallback(object : RoomDatabase.Callback() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)
