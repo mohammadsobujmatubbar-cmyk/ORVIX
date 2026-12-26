@@ -74,6 +74,8 @@ fun RelayDetailScreen(
             Text("ON: " + relay.onMessage.ifBlank { s.notSet }, color = g.subText, fontSize = 13.sp)
             Text("OFF: " + relay.offMessage.ifBlank { s.notSet }, color = g.subText, fontSize = 13.sp)
         }
+        Spacer(Modifier.height(16.dp))
+        RelayTimerCard(relay)
         Spacer(Modifier.height(40.dp))
     }
 }
