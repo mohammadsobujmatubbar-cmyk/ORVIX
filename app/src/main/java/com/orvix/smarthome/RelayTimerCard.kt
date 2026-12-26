@@ -1,5 +1,10 @@
 package com.orvix.smarthome
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -14,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 
 @Composable
 fun RelayTimerCard(relay: RelayEntity) {
@@ -26,6 +32,12 @@ fun RelayTimerCard(relay: RelayEntity) {
     var amountText by remember { mutableStateOf("") }
     var minutes by remember { mutableStateOf(false) }
     var turnOn by remember { mutableStateOf(!relay.isOn) }
+    var pendingStart by remember { mutableStateOf<(() -> Unit)?>(null) }
+
+    val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { _ ->
+        pendingStart?.invoke()
+        pendingStart = null
+    }
 
     GlassCard(Modifier.fillMaxWidth()) {
         Text("Timer", color = g.text, fontSize = 18.sp, fontWeight = FontWeight.Medium)
@@ -78,11 +90,22 @@ fun RelayTimerCard(relay: RelayEntity) {
             GlassButton("Start timer") {
                 val amount = amountText.toLongOrNull() ?: 0L
                 val seconds = (if (minutes) amount * 60 else amount).coerceAtMost(86400L)
-                if (seconds > 0) TimerManager.start(ctx, relay.id, seconds, turnOn)
+                if (seconds > 0) {
+                    val go = { TimerManager.start(ctx, relay.id, seconds, turnOn, relay.name) }
+                    val need = Build.VERSION.SDK_INT >= 33 &&
+                        ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) !=
+                        PackageManager.PERMISSION_GRANTED
+                    if (need) {
+                        pendingStart = go
+                        permLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        go()
+                    }
+                }
             }
             Spacer(Modifier.height(8.dp))
             Text(
-                "Works only while the app is open (max 24 hours).",
+                "Keeps running in the background with a notification (max 24 hours).",
                 color = g.subText, fontSize = 12.sp
             )
         }

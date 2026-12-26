@@ -12,7 +12,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
 
-data class RelayTimer(val relayId: Long, val endAt: Long, val turnOn: Boolean)
+data class RelayTimer(
+    val relayId: Long,
+    val endAt: Long,
+    val turnOn: Boolean,
+    val label: String
+)
 
 object TimerManager {
     val timers = MutableStateFlow<Map<Long, RelayTimer>>(emptyMap())
@@ -22,14 +27,15 @@ object TimerManager {
     private val jobs = ConcurrentHashMap<Long, Job>()
     private var tick: Job? = null
 
-    fun start(ctx: Context, relayId: Long, seconds: Long, turnOn: Boolean) {
+    fun start(ctx: Context, relayId: Long, seconds: Long, turnOn: Boolean, label: String = "") {
         if (seconds <= 0) return
         val app = ctx.applicationContext
         jobs.remove(relayId)?.cancel()
         val end = System.currentTimeMillis() + seconds * 1000
-        timers.update { it + (relayId to RelayTimer(relayId, end, turnOn)) }
+        timers.update { it + (relayId to RelayTimer(relayId, end, turnOn, label)) }
         now.value = System.currentTimeMillis()
         ensureTicker()
+        TimerService.sync(app)
         jobs[relayId] = scope.launch {
             delay(seconds * 1000)
             fire(app, relayId, turnOn)
@@ -51,13 +57,17 @@ object TimerManager {
         }
     }
 
+    // আগে কমান্ড পাঠানো, তারপর টাইমার মোছা: Service আগেই বন্ধ হয়ে যেন কমান্ড না কাটে
     private suspend fun fire(ctx: Context, relayId: Long, turnOn: Boolean) {
-        timers.update { it - relayId }
-        jobs.remove(relayId)
-        val dao = OrvixDatabase.get(ctx).dao()
-        val relay = dao.observeRelays().first().firstOrNull { it.id == relayId } ?: return
-        val dev = dao.observeDevices().first().firstOrNull { it.id == relay.deviceId } ?: return
-        runRelayCmd(dev, relay, turnOn) { dao.updateRelay(it) }
+        try {
+            val dao = OrvixDatabase.get(ctx).dao()
+            val relay = dao.observeRelays().first().firstOrNull { it.id == relayId } ?: return
+            val dev = dao.observeDevices().first().firstOrNull { it.id == relay.deviceId } ?: return
+            runRelayCmd(dev, relay, turnOn) { dao.updateRelay(it) }
+        } finally {
+            jobs.remove(relayId)
+            timers.update { it - relayId }
+        }
     }
 
     fun format(remainingMs: Long): String {
