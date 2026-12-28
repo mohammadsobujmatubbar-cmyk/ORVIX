@@ -14,6 +14,10 @@
         <intent>
             <action android:name="android.speech.RecognitionService"/>
         </intent>
+        <package android:name="com.aistudio.openjarvis.kqvzmp"/>
+        <intent>
+            <action android:name="com.example.action.JARVIS_HUB"/>
+        </intent>
     </queries>
     <application
         android:icon="@mipmap/ic_launcher"
@@ -46,5 +50,6 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Relay timer countdown that sends a smart home command when it ends" />
         </service>
+        <service android:name=".JarvisPluginService" android:exported="false"/>
     </application>
 </manifest>

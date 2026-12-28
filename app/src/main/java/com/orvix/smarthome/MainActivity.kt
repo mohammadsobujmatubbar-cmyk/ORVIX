@@ -16,6 +16,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         MqttManager.init(applicationContext)
         StatusListener.init(applicationContext)
+        runCatching { startService(android.content.Intent(this, JarvisPluginService::class.java)) }
         val prefs = getSharedPreferences("orvix_settings", MODE_PRIVATE)
         BgState.load(this)
         VoiceState.load(this)
