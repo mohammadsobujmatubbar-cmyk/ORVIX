@@ -70,7 +70,7 @@ fun RelayDialog(
                     OutlinedTextField(
                         value = alias,
                         onValueChange = { alias = it },
-                        label = { Text("Voice names (comma separated)") },
+                        label = { Text("Other names (comma separated)") },
                         placeholder = { Text("led, light, বাতি") },
                         singleLine = true
                     )

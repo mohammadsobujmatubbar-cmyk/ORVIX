@@ -232,8 +232,6 @@ fun SettingsScreen(
         Spacer(Modifier.height(12.dp))
         BackgroundSettingsCard(s)
         Spacer(Modifier.height(12.dp))
-        VoiceSettingsCard(lang)
-        Spacer(Modifier.height(12.dp))
         BackupCard(lang, mode, onLang, onTheme)
         Spacer(Modifier.height(12.dp))
         Text("ORVIX 1.0.0", color = g.subText, fontSize = 13.sp)
@@ -274,7 +272,6 @@ fun OrvixApp(
         val full = Modifier.fillMaxSize()
         GlowBackdrop()
         BackgroundLayer()
-        VoiceHost(vm, lang)
         if (openMqtt != null || mqttNew) {
             MqttScreen(
                 s = s, rooms = rooms, device = openMqtt,

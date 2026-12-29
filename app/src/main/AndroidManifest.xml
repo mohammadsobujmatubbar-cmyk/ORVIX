@@ -5,15 +5,11 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
 
-    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <queries>
-        <intent>
-            <action android:name="android.speech.RecognitionService"/>
-        </intent>
         <package android:name="com.aistudio.openjarvis.kqvzmp"/>
         <intent>
             <action android:name="com.example.action.JARVIS_HUB"/>
@@ -50,6 +46,10 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Relay timer countdown that sends a smart home command when it ends" />
         </service>
-        <service android:name=".JarvisPluginService" android:exported="false"/>
+        <service android:name=".JarvisPluginService" android:exported="true">
+            <intent-filter>
+                <action android:name="com.example.action.JARVIS_PLUGIN"/>
+            </intent-filter>
+        </service>
     </application>
 </manifest>

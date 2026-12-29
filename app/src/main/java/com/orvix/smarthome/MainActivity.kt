@@ -19,7 +19,6 @@ class MainActivity : ComponentActivity() {
         runCatching { startService(android.content.Intent(this, JarvisPluginService::class.java)) }
         val prefs = getSharedPreferences("orvix_settings", MODE_PRIVATE)
         BgState.load(this)
-        VoiceState.load(this)
         val savedTheme = try {
             ThemeMode.valueOf(prefs.getString("theme", ThemeMode.DARK.name) ?: ThemeMode.DARK.name)
         } catch (e: Exception) {

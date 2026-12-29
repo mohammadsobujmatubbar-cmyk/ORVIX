@@ -31,8 +31,8 @@ fun BackupCard(lang: Lang, mode: ThemeMode, onLang: (Lang) -> Unit, onTheme: (Th
             scope.launch {
                 note = try {
                     val st = BackupSettings(
-                        mode.name, lang.name, VoiceState.enabled, VoiceState.durIdx,
-                        VoiceState.lang, VoiceState.reply
+                        mode.name, lang.name, false, 1,
+                        "EN", true
                     )
                     val text = BackupManager.buildJson(ctx, st)
                     withContext(Dispatchers.IO) {
@@ -94,10 +94,6 @@ fun BackupCard(lang: Lang, mode: ThemeMode, onLang: (Lang) -> Unit, onTheme: (Th
                         if (st != null) {
                             runCatching { onTheme(ThemeMode.valueOf(st.theme)) }
                             runCatching { onLang(Lang.valueOf(st.lang)) }
-                            VoiceState.setEnabled(ctx, st.voiceOn)
-                            VoiceState.setDur(ctx, st.voiceDur)
-                            VoiceState.setLang(ctx, st.voiceLang)
-                            VoiceState.setReply(ctx, st.voiceReply)
                         }
                         if (bn) "রিস্টোর হয়েছে ✓ (MQTT পাসওয়ার্ড আবার দিন)" else "Restored ✓ (re-enter MQTT passwords)"
                     } catch (e: Exception) {

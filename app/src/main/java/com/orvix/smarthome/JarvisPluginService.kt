@@ -38,7 +38,7 @@ class JarvisPluginService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
 
-    override fun onBind(intent: Intent?): IBinder? = null
+    override fun onBind(intent: Intent?): IBinder? = plugin
 
     override fun onDestroy() {
         runCatching { hub?.unregisterPlugin(plugin) }
